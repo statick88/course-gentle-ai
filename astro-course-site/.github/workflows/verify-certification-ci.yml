@@ -1,0 +1,84 @@
+name: Verify Certification CI
+
+on:
+  pull_request:
+    paths:
+      - 'labs/**'
+      - 'openspec/**'
+      - '.github/ISSUE_TEMPLATE/**'
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened, labeled]
+
+jobs:
+  verify-certification:
+    runs-on: ubuntu-latest
+    if: |
+      contains(github.event.pull_request.changed_files, 'labs/') ||
+      contains(github.event.pull_request.changed_files, 'openspec/') ||
+      github.event.issue.labels.*.name == 'certificacion' ||
+      github.event.issue.title == '[CERTIFICACION]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run certification verification
+        id: verify
+        run: |
+          bash labs/scripts/verify-certification.sh ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          echo "SCORE=$(cat /tmp/certification-score.txt)" >> $GITHUB_OUTPUT
+          echo "RESULT=$(cat /tmp/certification-result.txt)" >> $GITHUB_OUTPUT
+
+      - name: Generate badge
+        id: badge
+        if: ${{ env.GENERATE_BADGE == 'true' }}
+        run: node scripts/generate-badge.js ${{ github.event.pull_request.head.repo.full_name || github.repository }} ${{ steps.verify.outputs.SCORE }} ${{ steps.verify.outputs.RESULT }}
+
+      - name: Comment on PR/Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const score = process.env.CERT_SCORE || '${{ steps.verify.outputs.SCORE }}';
+            const result = process.env.CERT_RESULT || '${{ steps.verify.outputs.RESULT }}';
+            const badgeUrl = process.env.BADGE_URL || '';
+
+            const emoji = result === 'PASS' ? '✅' : result === 'DISTINCTION' ? '🏆' : '❌';
+            const comment = `${emoji} **Verificación de Certificación**\n\n**Score**: ${score}/100\n**Resultado**: ${result}\n\n${
+              result === 'PASS' || result === 'DISTINCTION'
+                ? `### Badge Oficial\n\`\`\`markdown\n[![Gentle-AI Certified](https://img.shields.io/badge/Gentle--AI-Certified-brightgreen)](https://statick88.github.io/course-gentle-ai/)\n[![SDD Practitioner](https://img.shields.io/badge/SDD-Practitioner-blue)](https://statick88.github.io/course-gentle-ai/)\n[![OpenCode Ready](https://img.shields.io/badge/OpenCode-Ready-purple)](https://statick88.github.io/course-gentle-ai/)\n\`\`\``
+                : '### Observaciones\nRevisá los criterios faltantes y volvé a enviar.'
+            }`;
+
+            const issueNumber = context.payload.pull_request ? context.payload.pull_request.number : context.payload.issue.number;
+            github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              body: comment
+            });
+          env:
+            CERT_SCORE: ${{ steps.verify.outputs.SCORE }}
+            CERT_RESULT: ${{ steps.verify.outputs.RESULT }}
+            GENERATE_BADGE: ${{ steps.verify.outputs.RESULT == 'PASS' || steps.verify.outputs.RESULT == 'DISTINCTION' && 'true' || 'false' }}
