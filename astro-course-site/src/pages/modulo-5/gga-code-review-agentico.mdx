@@ -1,0 +1,50 @@
+---
+title: 'GGA y CI/CD Agéntico'
+description: 'Code review automático con GGA, receipts y gates de delivery.'
+level: 'Profesional'
+---
+
+# GGA y CI/CD Agéntico
+
+## GGA como Bash portable
+
+Provider-agnostic: `claude`, `gemini`, `codex`, `opencode`, `ollama:<model]`, `lmstudio[:model]`, `github:<model]`, `minimax[:model]`.
+
+## Caching inteligente
+
+- Hash de archivo + metadata hash (rules + config)
+- Project ID = hash de git root
+- Invalida si cambia `AGENTS.md` o `.gga`
+
+## PR Mode y CI Mode
+
+```bash
+gga run --pr-mode --diff-only
+gga run --ci
+```
+
+## Contract de salida
+
+```
+STATUS: PASSED
+STATUS: FAILED
+  - File name
+  - Line number
+  - Rule violated
+  - Description
+```
+
+## Trigger Rules en agente
+
+- Tier 1 trivial: no lens
+- Tier 2 standard: 1 lens
+- Tier 3 hot path / >400 lines: 4R fan-out (solo pre-pr)
+
+## Integración
+
+```bash
+gga init
+gga install
+```
+
+El binario se instala con `gentle-ai install --component gga`. Los hooks son decisión explícita por repo.

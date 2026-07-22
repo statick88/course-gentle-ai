@@ -1,0 +1,44 @@
+---
+title: 'Skills y Arquitectura Limpia'
+description: 'Crea skills personalizadas, aplica Scope Rule y Registry cache.'
+level: 'Intermedio'
+---
+
+# Skills y Arquitectura Limpia
+
+## Anatomía de un SKILL.md
+
+```yaml
+---
+name: mi-skill
+description: >
+  Descripción corta.
+  Trigger: When usando X, When building Y.
+metadata:
+  author: tu-usuario
+  version: "1.0"
+---
+```
+
+## Secciones obligatorias
+
+- `## When to Use`
+- `## Critical Patterns`
+- `## Code Examples`
+- `## Anti-Patterns`
+- `## Quick Reference`
+
+## Scope Rule
+
+- Scope único → `features/[feature]/components/`
+- Scope compartido (2+ features) → `features/shared/components/`
+
+## Registry y cache
+
+- Fingerprint: schema version + path + mtime + size
+- Cache hit: solo si metadata y skill files no cambiaron
+- Project-local skills ganan sobre globales del mismo nombre
+
+## Ejercicio
+
+Crea `python-logging` skill y ejecuta `gentle-ai skill-registry refresh`.

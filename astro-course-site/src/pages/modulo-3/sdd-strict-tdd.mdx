@@ -1,0 +1,49 @@
+---
+title: 'SDD + Strict TDD'
+description: 'Flujo Spec-Driven Development con rigor TDD, bounded review y receipts.'
+level: 'Intermedio'
+---
+
+# SDD + Strict TDD
+
+## OpenSpec Convention
+
+`openspec/config.yaml` define:
+- `strict_tdd`: activa ciclos RED/GREEN/REFACTOR
+- `rules`: reglas por fase (proposal, specs, design, tasks, apply, verify, archive)
+- `testing`: runner, layers (unit/integration/e2e/tui), coverage
+
+## Flujo SDD
+
+1. `/sdd-init` bootstrap contexto y registry
+2. `/sdd-explore` investiga codebase
+3. `/sdd-propose` genera propuesta con rollback
+4. `/sdd-spec` escribe Given/When/Then
+5. `/sdd-design` documenta arquitectura y ADRs
+6. `/sdd-tasks` desglosa tareas numeradas
+7. `/sdd-apply` implementa con Strict TDD
+8. `gentle-ai review start` crea receipt bounded
+9. `/sdd-verify` compara contra spec scenarios
+10. `/sdd-archive` synca delta specs
+
+## Bounded Review Lifecycle
+
+- Correction budget: `min(200, ceil(original_changed_lines / 2))`
+- Gates: `pre-commit`, `pre-push`, `pre-pr`, `post-sdd-phase`
+- Legacy v1 queda read-only; v2 usa receipts compactos
+
+## Trigger Rules Triage
+
+- Tier 1 trivial: 0x lenses
+- Tier 2 standard: 1x lens
+- Tier 3 hot path / >400 lines: 4R fan-out (solo en pre-pr)
+
+## Comandos clave
+
+```bash
+/sdd-init
+/sdd-apply
+gentle-ai review start
+gentle-ai review validate --gate pre-commit
+/sdd-verify
+```

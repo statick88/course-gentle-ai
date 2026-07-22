@@ -1,0 +1,34 @@
+---
+title: 'Engram y Memoria Persistente'
+description: 'Arquitectura de Engram: SQLite, FTS5, BM25, MCP stdio y detección de proyectos por Git Remote.'
+level: 'Principiante'
+---
+
+import EngramMemoryVisualizer from '../../components/playgrounds/EngramMemoryVisualizer';
+
+# Engram y Memoria Persistente
+
+## El problema: sesiones amnésicas
+
+Sin memoria persistente, cada vez que abres tu AI coding agent empieza de cero. Decisions, bugs descubiertos y convenciones del proyecto se pierden. Engram resuelve esto con una base de datos SQLite local y un servidor MCP stdio.
+
+## Solución: Engram como cerebro local
+
+- **Local-first**: `~/.engram/engram.db` con SQLite + FTS5.
+- **Agent-agnostic**: Expone 20 tools MCP (`mem_save`, `mem_search`, `mem_context`, etc.).
+- **Project detection**: desde v1.10.0 deriva el project name desde `git remote get-url origin`.
+- **Ranking**: v1.20.0 introduce weighted BM25 para mejor relevance en corpora largas.
+
+## Playground: Visualizador de Memoria
+
+<EngramMemoryVisualizer client:visible />
+
+Experimenta con el simulador: agrega observaciones, busca con Keyword vs BM25 y observa la diferencia.
+
+## Verificación local
+
+```bash
+engram projects list
+engram search "auth bug"
+engram tui
+```

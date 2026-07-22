@@ -1,0 +1,35 @@
+---
+title: 'Mentalidad Thinking Partner vs Crutch'
+description: 'Entiende la diferencia entre un agente generador de código y un ecosystem configurator.'
+level: 'Principiante'
+---
+
+# Mentalidad Thinking Partner vs Crutch
+
+## El problema real
+
+Instalar Claude Code no alcanza. El agente no tiene memoria ni contexto del proyecto. Cada sesión empieza de cero.
+
+## Solución: Gentle-AI como configurator
+
+Gentle-AI no instala agentes. Superpone memoria, skills, workflow, persona y ruteo de modelos sobre el agente base.
+
+| Concepto | Sin Gentle-AI | Con Gentle-AI |
+|---|---|---|
+| Memoria | Amnésico entre sesiones | Engram guarda decisiones, bugs, discoveries |
+| Workflow | Ad-hoc | SDD estructurado (explore → propose → spec → design → tasks → apply → verify → archive) |
+| Modelos | Un modelo para todo | Per-phase routing (diseño vs implementación vs cierre) |
+| Skills | Sin carga automática | Registry cache-first, project-local skills ganan |
+| Review | Checklist manual | Bounded native review con receipts y gates |
+
+## Delegation triggers
+
+- **4-file rule**: leer 4+ archivos → delegar exploration
+- **Multi-file write**: tocar 2+ archivos no triviales → un writer + review
+- **PR rule**: antes de commit/push/PR → fresh review
+- **Incident rule**: cwd equivocado, merge roto → fresh audit
+- **Long-session rule**: ~20 tool calls / 5 reads / 2 edits con complejidad creciente → delegar o replanear
+
+## Ejercicio
+
+Resuelve un bug con OpenCode standalone. Luego repite con gentle-ai y compara la continuidad de contexto.

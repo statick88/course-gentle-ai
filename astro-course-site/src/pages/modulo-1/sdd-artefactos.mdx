@@ -1,0 +1,53 @@
+---
+title: 'Artefactos SDD'
+description: 'Propuesta, especificación, diseño, tareas, verificación y archive.'
+level: 'Intermedio'
+---
+
+# Artefactos SDD
+
+## Estructura de un cambio
+
+```
+openspec/
+└── changes/
+    └── <change-id>/
+        ├── proposal.md
+        ├── spec.md
+        ├── design.md
+        ├── tasks.md
+        ├── apply-progress.md
+        ├── verify-report.md
+        └── reviews/
+            ├── ledger.json
+            ├── receipt.json
+            └── policy.md
+```
+
+## Ciclo de vida
+
+1. **Proposal**: intent, scope, approach y rollback.
+2. **Spec**: requerimientos y escenarios Given/When/Then.
+3. **Design**: decisiones arquitectónicas y diagramas.
+4. **Tasks**: desglose numerado y ejecutable.
+5. **Apply**: implementación con TDD estricto.
+6. **Verify**: comparación contra spec y evidencia.
+7. **Archive**: sync de delta specs y release.
+
+## Validación antes de codificar
+
+- ¿La spec describe comportamiento, no implementación?
+- ¿Los escenarios son verificables?
+- ¿El rollback está documentado?
+
+## Ejemplo práctico
+
+Crea un cambio para agregar filter a una lista:
+
+1. `proposal.md`: filtro por estado y fecha.
+2. `spec.md`: escenario Given/When/Then para `/api/items?filter=active`.
+3. `design.md`: capa de filtrado en el repositorio.
+4. `tasks.md`: migration, filter port, test, verify.
+5. `apply-progress.md`: TDD ciclo rojo/verde.
+6. `verify-report.md`: `pnpm test` pasa, escenarios cumplidos.
+7. `reviews/receipt.json`: bounded review aprobada.

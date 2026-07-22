@@ -1,0 +1,48 @@
+schema: spec-driven
+
+context: |
+  Stack: Astro 5 + React 19 + MDX + TailwindCSS 3 + TypeScript
+  Objetivo: Curso gratuito sobre Gentle-AI, SDD y Engram
+  Deployment: GitHub Pages (SSG estatico)
+  Plataformas objetivo: Windows, macOS, Linux
+
+strict_tdd: false
+
+rules:
+  proposal:
+    - Definir alcance de FASE antes de codificar
+    - Incluir rollback explicito
+  specs:
+    - Usar Given/When/Then para escenarios
+    - Usar RFC 2119: MUST, SHOULD, MAY
+  design:
+    - Incluir ADR para decisiones arquitectonicas
+    - Documentar diagramas de componentes
+  tasks:
+    - Numeracion jerarquica (1.1, 1.2, ...)
+    - Cada task completable en una sesion
+  apply:
+    - Seguir patrones existentes de Astro/React/Tailwind
+    - Componentes React con 'use client' cuando usen estado
+  verify:
+    - npm run build debe pasar
+    - npm run preview debe servir rutas correctamente
+    - GitHub Actions debe completar sin errores
+  archive:
+    - Warn before merging destructive deltas
+
+testing:
+  strict_tdd: false
+  detected: "2026-07-21"
+  runner:
+    command: "npm run build"
+    framework: "Astro static build"
+  layers:
+    unit: vitest / jest (pendiente)
+    integration: Playwright / Vitest (pendiente)
+    e2e: GitHub Actions deploy (actual)
+    tui: n/a
+  quality:
+    linter: eslint + prettier (pendiente)
+    type_checker: tsc --noEmit
+    formatter: prettier

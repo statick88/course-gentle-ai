@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <section class="text-center">
+      <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+        De <span class="text-danger">Vibe Coding</span> a{' '}
+        <span class="text-primary">Ingeniería Agéntica</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-text-weak">
+        Aprende a construir software con Gentle-AI, SDD y Engram.
+        Cero costo. OpenCode + modelos gratuitos. Windows, macOS y Linux.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/modulo-0/setup-universal"
+          class="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-weak transition-colors"
+        >
+          Empezar Módulo 0
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/statick88/course-gentle-ai"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-5 py-2.5 text-sm font-medium text-text-weak hover:text-text transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.16 22 16.416 22 12c0-5.523-4.477-10-10-10z" />
+          </svg>
+          Ver código fuente
+        </a>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs text-text-weak">
+          🪟 Windows
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs text-text-weak">
+          🍎 macOS
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs text-text-weak">
+          🐧 Linux
+        </span>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs text-success">
+          100% Gratis con OpenCode
+        </span>
+      </div>
+    </section>
+
+    <section class="mt-16 grid gap-6 md:grid-cols-3">
+      <div class="rounded-xl border border-border bg-surface p-6">
+        <h3 class="text-lg font-semibold">Módulo 0</h3>
+        <p className="mt-2 text-sm text-text-weak">Setup universal sin costo. OpenCode, Gentle-AI, Engram y modelos gratuitos.</p>
+        <a href="/modulo-0/setup-universal" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          Empezar ahora
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-6">
+        <h3 class="text-lg font-semibold">Módulo 1</h3>
+        <p className="mt-2 text-sm text-text-weak">Thinking Partner vs Crutch. Mentalidad, memoria y reglas de delegación.</p>
+        <a href="/modulo-1/mentalidad-thinking-partner" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          Ver lección
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="rounded-xl border border-border bg-surface p-6">
+        <h3 class="text-lg font-semibold">Módulo 2</h3>
+        <p className="mt-2 text-sm text-text-weak">Engram como memoria persistente. SQLite, FTS5, BM25 y MCP stdio.</p>
+        <a href="/modulo-2/engram-memoria-persistente" class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          Ver lección
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-xl border border-border bg-surface p-6 md:p-8">
+      <h2 class="text-2xl font-bold">¿Por qué este curso?</h2>
+      <p className="mt-3 text-text-weak">
+        El <span class="font-semibold text-text">Vibe Coding</span> funciona mientras el problema es pequeño.
+        Cuando el código crece, falta contexto, se pierden decisiones y el agente empieza de cero cada vez.
+        Este curso te enseña a superponer <span class="font-semibold text-primary">memoria</span>,{' '}
+        <span class="font-semibold text-primary">workflow estructurado</span> y{' '}
+        <span class="font-semibold text-primary">review automático</span> sobre cualquier AI coding agent.
+      </p>
+      <ul className="mt-4 grid gap-2 md:grid-cols-2">
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span class="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          Especificación antes de código (SDD)
+        </li>
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          TDD estricto con evidencia
+        </li>
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          Memoria persistente entre sesiones
+        </li>
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          Skills reutilizables y arquitectura limpia
+        </li>
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          Code review automático before push
+        </li>
+        <li className="flex items-start gap-2 text-sm text-text">
+          <span className="mt-0.5 h-1.5 w-1.5 rounded-full bg-success" />
+          100% gratuito, sin APIs de pago obligatorias
+        </li>
+      </ul>
+    </section>
+
+    <section class="mt-12 grid gap-6 md:grid-cols-2">
+      <a href="/modulo-3/sdd-strict-tdd" class="rounded-xl border border-border bg-surface p-6 hover:border-primary/50 transition-colors">
+        <h3 className="text-lg font-semibold">SDD + Strict TDD</h3>
+        <p className="mt-2 text-sm text-text-weak">
+          Ciclo RED/GREEN/REFACTOR guiado por el orquestador. Receipts bounded y gates de delivery.
+        </p>
+      </a>
+      <a href="/modulo-4/skills-arquitectura-limpia" class="rounded-xl border border-border bg-surface p-6 hover:border-primary/50 transition-colors">
+        <h3 className="text-lg font-semibold">Skills y Arquitectura Limpia</h3>
+        <p className="mt-2 text-sm text-text-weak">
+          Crea skills reutilizables. Scope Rule, anti-patrónes y registry cache.
+        </p>
+      </a>
+    </section>
+  </main>
+</BaseLayout>
